@@ -11,6 +11,7 @@ import ru.testit.models.LinkType;
 import ru.testit.selenide.SelenideListener;
 
 import static com.codeborne.selenide.Condition.innerText;
+import static com.codeborne.selenide.Condition.partialText;
 
 @ExtendWith(TextReportExtension.class)
 public class ExampleTests {
@@ -45,8 +46,8 @@ public class ExampleTests {
 
         SelenideElement searchField = steps.getElementByXpath("//h1[contains(@class,'title')]");
 
-        // Intentional fail: site headline + trailing "1". Keep in sync with www.testit.software h1.
-        searchField.shouldHave(innerText("Самая удобная в РФ* платформа управления тестированием1"));
+        // Intentional fail: constant never present on the page (avoid A/B marketing copy drift).
+        searchField.shouldHave(innerText("INTENTIONAL_FAIL"));
     }
 
     @Test
@@ -65,6 +66,7 @@ public class ExampleTests {
 
         SelenideElement searchField = steps.getElementByXpath("//h1[contains(@class,'title')]");
 
-        searchField.shouldHave(innerText("Самая удобная в РФ* платформа управления тестированием"));
+        // Partial match: site h1 A/B may include or omit "*" after "РФ".
+        searchField.shouldHave(partialText("платформа управления тестированием"));
     }
 }
