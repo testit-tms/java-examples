@@ -19,13 +19,14 @@ tasks.withType(JavaCompile).configureEach {
 repositories {
     mavenLocal()
     mavenCentral()
+    maven { url 'https://jitpack.io' }
 }
 
-def adapterVersion = "[0,)"
+def adapterVersion = "4.2.2-TMS-6.0"
 
 dependencies {
-    testImplementation "ru.testit:testit-java-commons:$adapterVersion"
-    testImplementation "ru.testit:testit-adapter-junit4:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-java-commons:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-adapter-junit4:$adapterVersion"
     testImplementation "org.aspectj:aspectjrt:1.9.22"
     testImplementation "junit:junit:4.12"
     testImplementation "org.junit.platform:junit-platform-runner:1.6.3"

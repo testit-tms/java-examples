@@ -12,10 +12,17 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <adapter.version>[0,)</adapter.version>
+        <adapter.version>4.2.2-TMS-6.0</adapter.version>
         <gherkin.version>42.0.1</gherkin.version>
         <cucumber.version>8.0.4</cucumber.version>
     </properties>
+    <repositories>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
+
     <dependencies>
         <dependency>
             <groupId>junit</groupId>
@@ -24,12 +31,12 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>ru.testit</groupId>
+            <groupId>com.github.testit-tms.adapters-java</groupId>
             <artifactId>testit-java-commons</artifactId>
             <version>${adapter.version}</version>
         </dependency>
         <dependency>
-            <groupId>ru.testit</groupId>
+            <groupId>com.github.testit-tms.adapters-java</groupId>
             <artifactId>testit-adapter-cucumber8</artifactId>
             <version>${adapter.version}</version>
         </dependency>

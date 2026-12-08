@@ -8,6 +8,7 @@ version "1.0-SNAPSHOT"
 repositories {
     mavenLocal()
     mavenCentral()
+    maven { url 'https://jitpack.io' }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -18,15 +19,15 @@ tasks.withType(JavaCompile).configureEach {
 def cucumberVersion = "8.0.4"
 def cucumberGherkinVersion = "42.0.1"
 def testngVersion = "7.9.0"
-def adapterVersion = "[0,)"
+def adapterVersion = "4.2.2-TMS-6.0"
 
 configurations.all {
     resolutionStrategy.force "org.testng:testng:$testngVersion"
 }
 
 dependencies {
-    testImplementation "ru.testit:testit-java-commons:$adapterVersion"
-    testImplementation "ru.testit:testit-adapter-cucumber8:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-java-commons:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-adapter-cucumber8:$adapterVersion"
     testImplementation "org.testng:testng:$testngVersion"
     testImplementation("io.cucumber:gherkin:$cucumberGherkinVersion")
     testImplementation("io.cucumber:cucumber-core:$cucumberVersion")

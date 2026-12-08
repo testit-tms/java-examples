@@ -12,6 +12,7 @@ configurations {
 repositories {
     mavenLocal()
     mavenCentral()
+    maven { url 'https://jitpack.io' }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -19,12 +20,12 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = "utf-8"
 }
 
-def adapterVersion = "[0,)"
+def adapterVersion = "4.2.2-TMS-6.0"
 
 dependencies {
-    testImplementation "ru.testit:testit-java-commons:$adapterVersion"
-    testImplementation "ru.testit:testit-adapter-junit5:$adapterVersion"
-    testImplementation "ru.testit:testit-adapter-selenide:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-java-commons:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-adapter-junit5:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-adapter-selenide:$adapterVersion"
     testRuntimeOnly "org.slf4j:slf4j-simple:2.0.6"
     testImplementation "com.codeborne:selenide:6.19.1"
     testImplementation "org.junit.jupiter:junit-jupiter-api:5.8.2"

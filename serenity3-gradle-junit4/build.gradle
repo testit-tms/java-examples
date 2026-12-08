@@ -3,6 +3,7 @@ defaultTasks 'clean', 'test', 'aggregate'
 repositories {
     mavenLocal()
     mavenCentral()
+    maven { url 'https://jitpack.io' }
 }
 
 buildscript {
@@ -30,13 +31,13 @@ serenity {
     reports = ["single-page-html"]
 }
 
-def adapterVersion = "[0,)"
+def adapterVersion = "4.2.2-TMS-6.0"
 def serenityVersion = "3.3.4"
 def slf4jVersion = "1.7.36"
 
 dependencies {
-    testImplementation "ru.testit:testit-java-commons:$adapterVersion"
-    testImplementation "ru.testit:testit-adapter-cucumber7:${adapterVersion}"
+    testImplementation "com.github.testit-tms.adapters-java:testit-java-commons:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-adapter-cucumber7:${adapterVersion}"
     testImplementation "org.slf4j:slf4j-api:${slf4jVersion}"
     testImplementation "org.slf4j:slf4j-simple:${slf4jVersion}"
     testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"

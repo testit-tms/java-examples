@@ -8,6 +8,7 @@ version "1.0-SNAPSHOT"
 repositories {
     mavenLocal()
     mavenCentral()
+    maven { url 'https://jitpack.io' }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -18,11 +19,11 @@ tasks.withType(JavaCompile).configureEach {
 def junitVersion = "5.8.2"
 def jbehaveVersion = "4.8.3"
 def aspectjVersion = "1.9.22"
-def adapterVersion = "[0,)"
+def adapterVersion = "4.2.2-TMS-6.0"
 
 dependencies {
-    testImplementation "ru.testit:testit-java-commons:$adapterVersion"
-    testImplementation "ru.testit:testit-adapter-jbehave:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-java-commons:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-adapter-jbehave:$adapterVersion"
     testImplementation "org.jbehave:jbehave-core:$jbehaveVersion"
     testImplementation "org.aspectj:aspectjrt:$aspectjVersion"
     testImplementation "org.junit.jupiter:junit-jupiter-api:$junitVersion"
