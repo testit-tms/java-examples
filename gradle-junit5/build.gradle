@@ -12,6 +12,7 @@ version "1.0-SNAPSHOT"
 repositories {
     mavenLocal()
     mavenCentral()
+    maven { url 'https://jitpack.io' }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -22,8 +23,8 @@ tasks.withType(JavaCompile).configureEach {
 def adapterVersion = "[0,)"
 
 dependencies {
-    testImplementation "ru.testit:testit-java-commons:$adapterVersion"
-    testImplementation "ru.testit:testit-adapter-junit5:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-java-commons:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-adapter-junit5:$adapterVersion"
     testImplementation "org.aspectj:aspectjrt:1.9.22"
     testImplementation "org.junit.platform:junit-platform-launcher:1.9.0"
     testImplementation "org.junit.jupiter:junit-jupiter-api:5.8.2"
