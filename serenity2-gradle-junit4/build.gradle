@@ -31,7 +31,7 @@ serenity {
     reports = ["single-page-html"]
 }
 
-def adapterVersion = "4.2.2-TMS-6.0"
+def adapterVersion = "[0,)"
 def serenityVersion = "2.6.0"
 def slf4jVersion = "1.7.36"
 

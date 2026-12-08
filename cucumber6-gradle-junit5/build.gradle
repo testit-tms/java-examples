@@ -18,7 +18,7 @@ tasks.withType(JavaCompile).configureEach {
 
 def cucumberVersion = "6.10.2"
 def cucumberGherkinVersion = "18.0.0"
-def adapterVersion = "4.2.2-TMS-6.0"
+def adapterVersion = "[0,)"
 
 dependencies {
     testImplementation "com.github.testit-tms.adapters-java:testit-java-commons:$adapterVersion"
