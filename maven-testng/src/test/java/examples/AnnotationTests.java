@@ -155,9 +155,9 @@ public class AnnotationTests {
         Assert.assertTrue(true);
     }
 
-    @ExternalId("parametrizedTest_success_{number}_{str}")
-    @DisplayName("parametrizedTest_success DisplayName {number} {str}")
-    @Title("parametrizedTest_success Title {number} {str}")
+    @ExternalId("parametrizedTest_failed_{number}_{str}")
+    @DisplayName("parametrizedTest_failed DisplayName {number} {str}")
+    @Title("parametrizedTest_failed Title {number} {str}")
     @Test(dataProvider = "allParameters")
     public void parametrizedTest_failed(int number, String str) {
         Assert.assertTrue(false);
