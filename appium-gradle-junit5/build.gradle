@@ -1,0 +1,56 @@
+plugins {
+    id "java"
+}
+
+group = "org.example"
+version = "1.0-SNAPSHOT"
+
+configurations {
+    aspectConfig
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    sourceCompatibility = targetCompatibility = JavaVersion.VERSION_11
+    options.encoding = "utf-8"
+}
+
+def adapterVersion = "4.2.8"
+
+dependencies {
+    testImplementation "com.github.testit-tms.adapters-java:testit-java-commons:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-adapter-junit5:$adapterVersion"
+    testImplementation "com.github.testit-tms.adapters-java:testit-adapter-appium:$adapterVersion"
+    testImplementation "io.appium:java-client:9.3.0"
+    // Align Selenium with java-client 9.x (avoid CNF RemoteLocationContext)
+    testImplementation "org.seleniumhq.selenium:selenium-api:4.21.0"
+    testImplementation "org.seleniumhq.selenium:selenium-remote-driver:4.21.0"
+    testImplementation "org.seleniumhq.selenium:selenium-support:4.21.0"
+    testRuntimeOnly "org.slf4j:slf4j-simple:2.0.6"
+    testImplementation "org.junit.jupiter:junit-jupiter-api:5.8.2"
+    testImplementation "org.junit.jupiter:junit-jupiter-engine:5.8.2"
+    testImplementation "org.junit.jupiter:junit-jupiter-params:5.8.2"
+    testImplementation "org.aspectj:aspectjrt:1.9.22"
+    aspectConfig "org.aspectj:aspectjweaver:1.9.22"
+}
+
+test {
+    useJUnitPlatform()
+    doFirst {
+        def weaver = configurations.aspectConfig.find { it.name.contains("aspectjweaver") }
+        jvmArgs += "-javaagent:$weaver"
+    }
+    testLogging {
+        events = [ "failed", "skipped", "passed" ]
+        showCauses = true
+        showStackTraces = true
+        showStandardStreams = true
+    }
+    systemProperties(System.getProperties())
+    environment(System.getenv())
+}

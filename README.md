@@ -57,8 +57,13 @@ This repository contains samples for Java testing frameworks and Test IT adapter
 
 * Serenity
    - [Serenity2-Gradle-Junit4](https://github.com/testit-tms/java-examples/tree/main/serenity2-gradle-junit4)
-   - [Serenity3-Gradle-Junit4](https://github.com/testit-tms/java-examples/tree/main/serenity3-gradle-junit4)  
-   
+   - [Serenity3-Gradle-Junit4](https://github.com/testit-tms/java-examples/tree/main/serenity3-gradle-junit4)
+
+* Appium
+   - [Appium-Gradle-Junit5](https://github.com/testit-tms/java-examples/tree/main/appium-gradle-junit5)
+   - [Appium-Maven-Junit5](https://github.com/testit-tms/java-examples/tree/main/appium-maven-junit5)
+
+
 * JBehave
    - [JBehave-Gradle-Junit4](https://github.com/testit-tms/java-examples/tree/main/jbehave-gradle-junit4)
    - [JBehave-Maven-Junit4](https://github.com/testit-tms/java-examples/tree/main/jbehave-maven-junit4) 
